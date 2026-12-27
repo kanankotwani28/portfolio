@@ -38,7 +38,12 @@
 
         <p class="meta">{{ selected.stack.join(" · ") }}</p>
         <p class="flex gap-4">
-          <a class="text-link" :href="selected.repo" target="_blank" rel="noopener noreferrer"
+          <a
+            v-if="selected.repo"
+            class="text-link"
+            :href="selected.repo"
+            target="_blank"
+            rel="noopener noreferrer"
             >Source on GitHub ↗</a
           >
           <a
@@ -70,10 +75,10 @@
             </button>
           </div>
         </section>
-        <section>
-          <h2 class="section-title">More</h2>
+        <section v-for="group in groups" :key="group.title">
+          <h2 class="section-title">{{ group.title }}</h2>
           <ul class="panel divided">
-            <li v-for="project in otherProjects" :key="project.id">
+            <li v-for="project in group.projects" :key="project.id">
               <button class="list-item" @click="select(project.id)">
                 <span class="font-medium">{{ project.name }}</span>
                 <span class="meta">{{ project.tagline }}</span>
@@ -90,7 +95,18 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-import { allProjects, featuredProjects, otherProjects, type Metric } from "@/data/portfolio";
+import {
+  aiProjects,
+  allProjects,
+  featuredProjects,
+  softwareProjects,
+  type Metric,
+} from "@/data/portfolio";
+
+const groups = [
+  { title: "Software", projects: softwareProjects },
+  { title: "AI and ML", projects: aiProjects },
+];
 
 const selectedId = ref<string | null>(null);
 const scroller = ref<HTMLElement | null>(null);

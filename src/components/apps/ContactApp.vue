@@ -8,10 +8,10 @@
         </a>
       </li>
     </ul>
-    <p class="meta">Open to collaborating on LLM, retrieval and NLP projects.</p>
+    <p class="meta">{{ profile.openTo }}</p>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { contacts } from "@/data/portfolio";
+import { contacts, profile } from "@/data/portfolio";
 </script>

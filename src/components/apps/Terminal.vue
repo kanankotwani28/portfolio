@@ -80,7 +80,7 @@ const fileSystem = ref<FileSystemItem>({
           p.tagline,
           `Status: ${p.status}`,
           `Stack: ${p.stack.join(", ")}`,
-          p.repo,
+          p.repo ?? "",
         ]),
       ),
     },

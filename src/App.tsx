@@ -1,165 +1,118 @@
-import { useState, useEffect } from 'react';
-import Hero from './components/Hero';
-import Journey from './components/Journey';
-import Projects from './components/Projects';
+import { useEffect, useState } from 'react';
+import { featured, journey, links, more, type Figure } from './data/content';
 
-import Guestbook from './components/Guestbook';
-import TeamWork from './components/TeamWork';
-import { Sun, Moon } from 'lucide-react';
-import './App.css';
+const THEME_KEY = 'kanan_portfolio_theme';
+const repoUrl = (repo: string) => `https://github.com/kanankotwani28/${repo}`;
+
+// Storage can throw when the browser blocks it.
+function initialDark() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved === 'dark';
+  } catch { /* fall back to the system setting */ }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function Chart({ figure }: { figure: Figure }) {
+  return (
+    <figure>
+      <figcaption>{figure.caption}</figcaption>
+      {figure.rows.map((row) => (
+        <div className="row" key={row.label}>
+          <span>{row.label}</span>
+          <strong>{row.shown}</strong>
+          <div className="track" aria-hidden="true">
+            <div style={{ width: `${(row.value / figure.max) * 100}%` }} />
+          </div>
+        </div>
+      ))}
+    </figure>
+  );
+}
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('about');
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [dark, setDark] = useState(initialDark);
 
-  // Dark Mode Synchronization
   useEffect(() => {
-    const savedTheme = localStorage.getItem('kanan_portfolio_theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-    } else {
-      setDarkMode(false);
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
 
-  const toggleTheme = () => {
-    if (darkMode) {
-      setDarkMode(false);
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('kanan_portfolio_theme', 'light');
-    } else {
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('kanan_portfolio_theme', 'dark');
-    }
-  };
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'about':
-        return <Hero onNavigate={(tab) => setActiveTab(tab)} />;
-      case 'journey':
-        return <Journey />;
-      case 'projects':
-        return <Projects />;
-      case 'teamwork':
-        return <TeamWork />;
-      case 'connect':
-        return <Guestbook />;
-      default:
-        return <Hero onNavigate={(tab) => setActiveTab(tab)} />;
-    }
+  const toggle = () => {
+    setDark(!dark);
+    try {
+      localStorage.setItem(THEME_KEY, dark ? 'light' : 'dark');
+    } catch { /* the choice just is not remembered */ }
   };
 
   return (
-    <div className="container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      
-      {/* Main Header / Navigation Panel */}
-      <header 
-        style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '20px', 
-          marginBottom: '32px',
-          borderBottom: '3px solid var(--border-color)',
-          paddingBottom: '20px'
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-          {/* Brand Logo */}
-          <div 
-            onClick={() => setActiveTab('about')}
-            style={{ 
-              fontFamily: 'var(--font-heading)', 
-              fontSize: '24px', 
-              fontWeight: 900, 
-              cursor: 'pointer',
-              textTransform: 'uppercase',
-              letterSpacing: '-1px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <span>DEVELOPER_PORTAL</span>
-            <span style={{ color: 'var(--accent-purple)' }}>// KANAN_KOTWANI</span>
-          </div>
-
-          {/* Theme switcher toggle button */}
-          <button 
-            onClick={toggleTheme}
-            className="brutalist-btn"
-            style={{ padding: '8px 12px', boxShadow: '2px 2px 0px #000' }}
-            title="Toggle System Theme"
-          >
-            {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-        </div>
-
-        {/* Tab Selection Row */}
-        <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {[
-            { id: 'about', label: 'ABOUT // HOME' },
-            { id: 'journey', label: 'MY JOURNEY' },
-            { id: 'projects', label: 'PROJECTS' },
-            { id: 'teamwork', label: 'TEAM WORK' },
-            { id: 'connect', label: 'CONNECT' }
-          ].map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`brutalist-btn ${isActive ? 'primary' : ''}`}
-                style={{ 
-                  padding: '10px 18px', 
-                  fontSize: '13px', 
-                  boxShadow: isActive ? '2px 2px 0px #000' : '4px 4px 0px #000',
-                  transform: isActive ? 'translate(2px, 2px)' : 'none'
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+    <div className="page">
+      <a className="skip" href="#work">Skip to work</a>
+      <header>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#journey">Journey</a>
+          <a href="#contact">Contact</a>
+          <button type="button" onClick={toggle}>{dark ? 'Light mode' : 'Dark mode'}</button>
         </nav>
       </header>
 
-      {/* Main Dynamic View Content */}
-      <main style={{ flex: '1 0 auto' }}>
-        {renderContent()}
+      <main>
+        <section className="intro">
+          <h1>Kanan Kotwani</h1>
+          <p>I build systems around language models and machine learning, then measure whether they work, including when the answer is no.</p>
+          <p className="sub">AI and ML undergraduate at BIT Mesra. Interested in LLMs, retrieval and deep learning.</p>
+        </section>
+
+        <section id="work">
+          <h2>Featured work</h2>
+          {featured.map((p) => (
+            <article key={p.repo}>
+              <div>
+                <h3><a href={repoUrl(p.repo)}>{p.title}</a></h3>
+                <p>{p.problem} {p.built}</p>
+                <p className="result">{p.result}</p>
+                <p className="status">{p.status}</p>
+              </div>
+              {p.figure && <Chart figure={p.figure} />}
+            </article>
+          ))}
+        </section>
+
+        <section>
+          <h2>More projects</h2>
+          <ul className="list">
+            {more.map((p) => (
+              <li key={p.repo}>
+                <h3><a href={repoUrl(p.repo)}>{p.title}</a></h3>
+                <p>{p.about} {p.live && <a href={p.live}>Live demo</a>}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="journey">
+          <h2>Journey</h2>
+          <ol className="list">
+            {journey.map((e) => (
+              <li key={e.title}>
+                <div>
+                  <h3>{e.title}</h3>
+                  <p className="status">{e.period}</p>
+                </div>
+                <p>{e.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
 
-      {/* System Footer Banner */}
-      <footer 
-        style={{ 
-          marginTop: '64px',
-          borderTop: '3px solid var(--border-color)',
-          padding: '24px 0',
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '13px',
-          color: 'var(--text-muted)',
-          gap: '16px'
-        }}
-      >
-        <div>
-          <span>© 2026 KANAN KOTWANI // ARCHITECTING DATA AT SCALE.</span>
-        </div>
-        <div style={{ display: 'flex', gap: '16px' }}>
-          <a href="https://github.com/kanankotwani28" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>GITHUB</a>
-          <a href="https://www.linkedin.com/in/kanankotwani" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>LINKEDIN</a>
-          <a href="https://leetcode.com/u/kanankotwani28/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>LEETCODE</a>
-        </div>
+      <footer id="contact">
+        <h2>Contact</h2>
+        <p>Open to collaborating on LLM, retrieval and NLP projects.</p>
+        <ul>
+          {links.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}
+        </ul>
       </footer>
-
     </div>
   );
 }

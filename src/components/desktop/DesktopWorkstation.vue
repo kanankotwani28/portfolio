@@ -41,7 +41,7 @@ import { profile } from "@/data/portfolio";
   image-rendering: pixelated;
 }
 .title-block {
-  width: 240px;
+  width: 256px;
   border: 1px solid var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.6875rem;

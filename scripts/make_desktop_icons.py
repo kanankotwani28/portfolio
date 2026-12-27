@@ -35,6 +35,14 @@ def experience(d):
     box(d, (10, 10, 13, 14), PAPER)
 
 
+def resume(d):
+    d.polygon([(4, 1), (15, 1), (20, 6), (20, 22), (4, 22)], fill=PAPER, outline=INK)
+    d.polygon([(15, 1), (15, 6), (20, 6)], fill=SHADE, outline=INK)
+    d.rectangle((7, 5, 12, 6), fill=INK)
+    for y, x in ((9, 17), (11, 15), (14, 17), (16, 16), (18, 13)):
+        d.line((7, y, x, y), fill=SAGE)
+
+
 def contact(d):
     box(d, (2, 5, 21, 19))
     d.line((2, 5, 11, 13), fill=INK)
@@ -111,7 +119,7 @@ def settings(d):
         box(d, (knob, y - 2, knob + 3, y + 2), SAGE)
 
 
-for draw in (about_me, projects, experience, contact, terminal, weather, music, analogClock, digitalClock, calculator, settings):
+for draw in (about_me, projects, experience, resume, contact, terminal, weather, music, analogClock, digitalClock, calculator, settings):
     im = Image.new("RGBA", (24, 24), (0, 0, 0, 0))
     draw(ImageDraw.Draw(im))
     paths = {}

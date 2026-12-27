@@ -57,6 +57,7 @@ const menu = [
   { id: "about_me", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "resume", label: "Résumé" },
   { id: "contact", label: "Contact" },
 ];
 const icons: Record<string, string> = { Email: "mail", GitHub: "github", LinkedIn: "linkedin" };

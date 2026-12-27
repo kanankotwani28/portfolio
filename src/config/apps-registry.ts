@@ -31,6 +31,15 @@ export const APPS: AppConfig[] = [
     showOnDesktop: true,
   },
   {
+    id: "resume",
+    label: "Résumé",
+    title: "Résumé",
+    component: defineAsyncComponent(() => import("@/components/apps/ResumeApp.vue")),
+    width: 640,
+    height: 640,
+    showOnDesktop: true,
+  },
+  {
     id: "contact",
     label: "Contact",
     title: "Contact",

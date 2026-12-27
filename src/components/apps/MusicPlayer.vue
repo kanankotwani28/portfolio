@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onUnmounted, type Ref } from "vue";
 
 // Audio file paths
 const audioFiles = {
-  gymnopedie1: "/audio/gymnopedie_no1.mp3",
+  gymnopedie1: `${import.meta.env.BASE_URL}audio/gymnopedie_no1.mp3`,
 };
 
 type Song = {

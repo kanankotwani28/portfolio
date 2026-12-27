@@ -1,0 +1,1 @@
+import{B as o,C as t,D as u,v as a}from"./index-DlffLCGL.js";function s(){const e=a(null),r=o("(prefers-reduced-motion: reduce)");return t(()=>{!e.value||r.value||u.from(e.value.children,{opacity:0,y:8,stagger:.05,duration:.3,delay:.15,ease:"power2.out"})}),e}export{s as u};

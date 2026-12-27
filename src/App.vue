@@ -115,7 +115,7 @@ onMounted(() => {
 
 :root {
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "Departure Mono", ui-monospace, monospace;
 }
 
 /* Older themes only define the base colours; derive the rest */
@@ -220,6 +220,9 @@ body {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.text-muted-ink {
+  color: var(--color-muted);
+}
 .bullets {
   list-style: square;
   padding-left: 1.1rem;
@@ -243,7 +246,7 @@ body {
   height: 100%;
   background: var(--color-muted);
 }
-.bar-accent {
+.bar-fill.bar-accent {
   background: var(--color-selected);
 }
 .status-bar {

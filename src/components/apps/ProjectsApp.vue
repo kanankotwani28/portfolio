@@ -10,12 +10,14 @@
           <p class="status mt-2">{{ selected.status }}</p>
         </header>
 
-        <ol v-if="selected.flow" class="flex flex-wrap items-center gap-2" aria-label="Pipeline">
-          <li v-for="(step, i) in selected.flow" :key="step" class="flex items-center gap-2">
-            <span class="panel px-2 py-1 meta">{{ step }}</span>
-            <span v-if="i < selected.flow.length - 1" aria-hidden="true">→</span>
-          </li>
-        </ol>
+        <figure v-if="selected.flow" class="figure">
+          <ol class="figure-flow" aria-label="Pipeline">
+            <li v-for="step in selected.flow" :key="step">
+              <div class="figure-block meta">{{ step }}</div>
+            </li>
+          </ol>
+          <figcaption class="meta">Fig. 1. {{ selected.name }} pipeline</figcaption>
+        </figure>
 
         <figure v-if="selected.chart" class="panel p-4">
           <figcaption class="font-medium mb-3">{{ selected.chart.title }}</figcaption>
@@ -60,7 +62,7 @@
       <!-- Index -->
       <template v-else>
         <section>
-          <h2 class="section-title">Featured</h2>
+          <h2 class="section-title"><PixelIcon name="cpu" />Featured</h2>
           <div class="space-y-3">
             <button
               v-for="project in featuredProjects"
@@ -76,12 +78,12 @@
           </div>
         </section>
         <section v-for="group in groups" :key="group.title">
-          <h2 class="section-title">{{ group.title }}</h2>
+          <h2 class="section-title"><PixelIcon :name="group.icon" />{{ group.title }}</h2>
           <ul class="panel divided">
             <li v-for="project in group.projects" :key="project.id">
               <button class="list-item" @click="select(project.id)">
                 <span class="font-medium">{{ project.name }}</span>
-                <span class="meta">{{ project.tagline }}</span>
+                <span class="text-sm text-muted-ink">{{ project.tagline }}</span>
               </button>
             </li>
           </ul>
@@ -95,6 +97,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import PixelIcon from "@/components/PixelIcon.vue";
 import {
   aiProjects,
   allProjects,
@@ -104,8 +107,8 @@ import {
 } from "@/data/portfolio";
 
 const groups = [
-  { title: "Software", projects: softwareProjects },
-  { title: "AI and ML", projects: aiProjects },
+  { title: "Software", icon: "code", projects: softwareProjects },
+  { title: "AI and ML", icon: "server", projects: aiProjects },
 ];
 
 const selectedId = ref<string | null>(null);

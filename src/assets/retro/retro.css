@@ -1,0 +1,110 @@
+/*
+ * Retro computing accents. Licences: THIRD_PARTY.md.
+ * The pinstriped title bar and boxed close control follow a design principle of
+ * classic Macintosh windows (as in system.css); no code or assets were copied.
+ */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("./fonts/DepartureMono-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Departure Mono is drawn on an 11px grid, so labels stay at 11px to remain crisp */
+.meta,
+.status,
+.status-bar {
+  font-size: 0.6875rem;
+  -webkit-font-smoothing: none;
+}
+
+/* Only the focused window carries pinstripes */
+.window-container:not(.inactive) .title-bar {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in srgb, var(--color-accent) 38%, transparent) 3px 4px
+  );
+  background-clip: padding-box;
+  background-origin: content-box;
+  padding-block: 3px;
+}
+.title-label {
+  padding: 0 0.6rem;
+  background: var(--color-title-bar);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  -webkit-font-smoothing: none;
+}
+.close-box {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--color-accent);
+  background: var(--color-panel, #fff);
+  box-shadow: inset -1px -1px 0 var(--color-line, #ccc);
+}
+.close-btn:hover .close-box,
+.close-btn:focus-visible .close-box {
+  background: var(--color-accent);
+}
+
+.status-bar {
+  border-top: 3px double var(--color-line);
+}
+
+/* "Before" values are dithered, "after" values are solid */
+.bar-fill:not(.bar-accent) {
+  background: url("./textures/dither.svg") repeat;
+  outline: 1px solid var(--color-muted);
+  outline-offset: -1px;
+}
+
+.pixel-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.pixel-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Engineering-manual figure: ruled frame, numbered blocks, caption underneath */
+.figure {
+  border: 1px solid var(--color-accent);
+  outline: 1px solid var(--color-line);
+  outline-offset: 3px;
+  margin-inline: 3px;
+  background: var(--color-panel);
+  padding: 1rem;
+}
+.figure-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 17rem;
+  margin-inline: auto;
+}
+.figure-block {
+  border: 1px solid var(--color-accent);
+  padding: 0.35rem 0.6rem;
+  text-align: center;
+}
+.figure-flow li + li::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 1rem;
+  margin-inline: auto;
+  background: var(--color-accent);
+}
+.figure figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+}

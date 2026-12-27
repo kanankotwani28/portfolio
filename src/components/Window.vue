@@ -64,7 +64,7 @@ const height = computed(() =>
         class="title-bar drag-handle flex items-center justify-between md:cursor-grab border-2 border-b-0 border-accent h-7 shrink-0 bg-title-bar"
       >
         <div class="flex items-center mx-auto pl-6">
-          <span :id="titleId" class="text-sm font-medium truncate max-w-[200px]">{{ title }}</span>
+          <span :id="titleId" class="title-label block truncate max-w-[200px]">{{ title }}</span>
         </div>
         <div class="flex items-center border-l-2 border-accent h-full">
           <button
@@ -74,8 +74,7 @@ const height = computed(() =>
             title="Close"
             @click.stop="handleClose"
           >
-            <div class="w-3 h-0.5 bg-accent rotate-45 absolute"></div>
-            <div class="w-3 h-0.5 bg-accent -rotate-45 absolute"></div>
+            <span class="close-box" />
           </button>
         </div>
       </div>

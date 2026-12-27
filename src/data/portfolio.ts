@@ -225,6 +225,13 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    period: "Summer 2027 (incoming)",
+    title: "Application Engineer Intern",
+    org: "Google",
+    place: "Bengaluru, India",
+    points: [],
+  },
+  {
     period: "Aug 2026 – Present",
     title: "Mobile Developer Intern",
     org: "PanScience AI",

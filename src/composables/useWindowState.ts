@@ -88,7 +88,7 @@ export default function useWindowState() {
           );
           const maxY = Math.max(
             0,
-            window.innerHeight - (app.size.height || DEFAULT_HEIGHT) - START_POSITION_MARGIN,
+            window.innerHeight - 56 - (app.size.height || DEFAULT_HEIGHT) - START_POSITION_MARGIN,
           );
           return { x: Math.random() * maxX, y: Math.random() * maxY };
         })(),

@@ -14,7 +14,7 @@ const emit = defineEmits(["close", "focus"]);
 
 <template>
   <div
-    class="window-manager absolute inset-0 pointer-events-none w-dvw h-dvh flex items-center justify-center md:block"
+    class="window-manager absolute inset-0 pointer-events-none w-full h-full flex items-center justify-center md:block"
     aria-label="Open windows"
     role="region"
   >

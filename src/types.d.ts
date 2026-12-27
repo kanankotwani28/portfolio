@@ -39,7 +39,6 @@ export interface AppItem {
 interface AppConfigBase {
   id: string; // Unique app type identifier
   label: string; // Icon label
-  icon: Component; // async component returned by defineAsyncComponent
   showOnDesktop: boolean; // Whether the app should be shown on the desktop
 }
 

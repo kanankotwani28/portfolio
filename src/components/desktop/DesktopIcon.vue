@@ -3,7 +3,6 @@ import { useMediaQuery } from "@vueuse/core";
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import gsap from "gsap";
 import { useSettings } from "@/composables/useSettings";
-import { getIconById } from "@/config/apps-registry";
 
 const { settings } = useSettings();
 const props = defineProps<{
@@ -16,13 +15,12 @@ const emit = defineEmits<{
   (e: "open", id: string): void;
 }>();
 
-const iconComponent = computed(() => {
-  const component = getIconById(props.id);
-  if (component) {
-    return component;
-  }
-  return null;
+const icons = import.meta.glob<string>("../../assets/retro/desktop/*.svg", {
+  eager: true,
+  query: "?raw",
+  import: "default",
 });
+const art = computed(() => icons[`../../assets/retro/desktop/${props.id}.svg`]);
 
 const labelParts = computed(() =>
   Array.from(props.label).map((character, index, characters) => ({
@@ -137,12 +135,8 @@ onUnmounted(() => {
       ref="iconElement"
       class="icon-container mb-1 w-12 h-12 flex items-center justify-center rounded-lg"
     >
-      <component
-        :is="iconComponent"
-        v-if="iconComponent"
-        class="text-6xl bg-transparent saturate-75"
-        aria-hidden="true"
-      />
+      <!-- Local, trusted SVG files -->
+      <span class="desktop-art" aria-hidden="true" v-html="art" />
     </div>
     <span
       ref="iconLabel"

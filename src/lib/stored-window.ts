@@ -8,7 +8,8 @@ const START_POSITION_MARGIN = 16;
 
 export const clampWindowPosition = (position: WindowPosition, size: WindowSize): WindowPosition => {
   const viewportWidth = typeof window !== "undefined" ? window.innerWidth : size.width;
-  const viewportHeight = typeof window !== "undefined" ? window.innerHeight : size.height;
+  // Less the menu bar and task bar
+  const viewportHeight = typeof window !== "undefined" ? window.innerHeight - 56 : size.height;
   const maxX = Math.max(0, viewportWidth - size.width - START_POSITION_MARGIN);
   const maxY = Math.max(0, viewportHeight - size.height - START_POSITION_MARGIN);
 

@@ -95,9 +95,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onUnmounted, ref } from "vue";
 
 import PixelIcon from "@/components/PixelIcon.vue";
+import { selectedProjectId } from "@/composables/useProjectSelection";
 import {
   aiProjects,
   allProjects,
@@ -111,12 +112,13 @@ const groups = [
   { title: "AI and ML", icon: "server", projects: aiProjects },
 ];
 
-const selectedId = ref<string | null>(null);
+// A reopened window starts at the index
+onUnmounted(() => (selectedProjectId.value = null));
 const scroller = ref<HTMLElement | null>(null);
-const selected = computed(() => allProjects.find((p) => p.id === selectedId.value) ?? null);
+const selected = computed(() => allProjects.find((p) => p.id === selectedProjectId.value) ?? null);
 
 const select = (id: string | null) => {
-  selectedId.value = id;
+  selectedProjectId.value = id;
   if (scroller.value) scroller.value.scrollTop = 0;
 };
 

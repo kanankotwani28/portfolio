@@ -12,7 +12,7 @@ onMounted(() => {
   const firstRun = useStorage("os-first-run", true);
   if (firstRun.value) {
     setTimeout(() => {
-      openWindow("about_me", undefined, { x: Math.max(0, window.innerWidth * 0.3), y: 56 });
+      openWindow("about_me", undefined, { x: Math.max(0, window.innerWidth * 0.3), y: 32 });
       firstRun.value = false;
     }, 700);
   }

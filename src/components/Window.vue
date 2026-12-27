@@ -28,7 +28,7 @@ const height = computed(() =>
   isMobile.value
     ? props.window.app.mobileSize?.height || props.window.app.size.height
     : // Never taller than the screen, so the bottom of a window stays reachable
-      Math.min(props.window.app.size.height, viewportHeight.value - 24),
+      Math.min(props.window.app.size.height, viewportHeight.value - 80),
 );
 </script>
 
@@ -37,7 +37,7 @@ const height = computed(() =>
     class="window max-w-dvw bg-transparent"
     :class="[
       settings.theme,
-      isMobile ? (props.window.app.mobileSize?.height ? '' : '!h-dvh !max-h-full') : '',
+      isMobile ? (props.window.app.mobileSize?.height ? '' : '!h-full !max-h-full') : '',
     ]"
     :draggable="!isMobile"
     :resizable="false"

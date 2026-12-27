@@ -23,7 +23,7 @@ const themes = [
 
 // Background
 const backgrounds = [
-  { id: "bg-canvas", name: "Workstation", class: "bg-[#f4f3ee]" },
+  { id: "bg-canvas", name: "Workstation", class: "bg-[#c9cfc4]" },
   { id: "bg-sand", name: "Sand", class: "bg-[#f4deb9]" },
   { id: "bg-paper", name: "Grid Paper", class: "bg-[#eee9d6]" },
   { id: "bg-sky-blue", name: "Sky Blue", class: "bg-[#92c1d3]" },

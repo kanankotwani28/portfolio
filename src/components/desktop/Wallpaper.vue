@@ -25,11 +25,22 @@ const { settings } = useSettings();
 </template>
 
 <style scoped>
+/* Full-screen dithered desktop, as on early graphical systems, over an engineering grid */
+/* Muted sage desktop with a fine ordered dither, as on early graphical systems */
 .bg-canvas {
   .background {
-    background-color: #f4f3ee;
-    background-image: radial-gradient(rgba(48, 54, 50, 0.13) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-color: #c9cfc4;
+    background-image: conic-gradient(
+      rgba(48, 54, 50, 0.1) 25%,
+      transparent 0 50%,
+      rgba(48, 54, 50, 0.1) 0 75%,
+      transparent 0
+    );
+    background-size: 4px 4px;
+  }
+
+  .corner {
+    border-color: #303632;
   }
 }
 

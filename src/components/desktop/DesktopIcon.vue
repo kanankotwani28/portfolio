@@ -140,7 +140,7 @@ onUnmounted(() => {
     </div>
     <span
       ref="iconLabel"
-      class="w-full min-w-0 text-[13px] leading-tight px-1 py-0.5 text-center text-secondary"
+      class="w-full min-w-0 text-xs leading-tight px-0.5 py-0.5 text-center text-secondary"
       :class="settings.background + ' ' + settings.theme"
     >
       <template v-for="(part, index) in labelParts" :key="index">

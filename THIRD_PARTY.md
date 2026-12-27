@@ -5,7 +5,6 @@ Licences are those published by each project. Icon sources are noted in comments
 | Asset                               | Source                                                                 | Licence                            |
 | :---------------------------------- | :--------------------------------------------------------------------- | :--------------------------------- |
 | Application code and desktop design | chenxing-dev/chenxing-dev.github.io                                    | MIT                                |
-| IBM Plex Sans                       | IBM, via Fontsource                                                    | SIL OFL 1.1                        |
 | Meteocons weather icons             | Bas Milius                                                             | MIT                                |
 | `public/audio/gymnopedie_no1.mp3`   | Carried over from the original; performer credited as Eric Billingsley | Recording licence **not verified** |
 

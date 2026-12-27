@@ -114,7 +114,7 @@ onMounted(() => {
 }
 
 :root {
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "Departure Mono", ui-monospace, monospace;
   --font-mono: "Departure Mono", ui-monospace, monospace;
 }
 

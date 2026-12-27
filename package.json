@@ -13,7 +13,6 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans": "^6.0.1",
     "@vueuse/core": "^13.4.0",
     "decimal.js": "^10.5.0",
     "gsap": "^3.13.0",

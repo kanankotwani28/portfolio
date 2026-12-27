@@ -1,0 +1,112 @@
+<template>
+  <div class="h-full flex flex-col">
+    <div ref="scroller" class="app-page flex-1 min-h-0">
+      <!-- Detail -->
+      <article v-if="selected" class="space-y-5">
+        <button class="text-link meta" @click="select(null)">← All projects</button>
+        <header>
+          <h2 class="text-2xl font-semibold tracking-tight">{{ selected.name }}</h2>
+          <p class="mt-1">{{ selected.tagline }}</p>
+          <p class="status mt-2">{{ selected.status }}</p>
+        </header>
+
+        <ol v-if="selected.flow" class="flex flex-wrap items-center gap-2" aria-label="Pipeline">
+          <li v-for="(step, i) in selected.flow" :key="step" class="flex items-center gap-2">
+            <span class="panel px-2 py-1 meta">{{ step }}</span>
+            <span v-if="i < selected.flow.length - 1" aria-hidden="true">→</span>
+          </li>
+        </ol>
+
+        <figure v-if="selected.chart" class="panel p-4">
+          <figcaption class="font-medium mb-3">{{ selected.chart.title }}</figcaption>
+          <div v-for="row in selected.chart.rows" :key="row.label" class="mb-3">
+            <p class="meta mb-1">{{ row.label }}</p>
+            <div v-for="bar in bars(row)" :key="bar.name" class="bar-row">
+              <span class="meta">{{ bar.name }}</span>
+              <span class="bar-track">
+                <span class="bar-fill" :class="bar.accent" :style="{ width: bar.value + '%' }" />
+              </span>
+              <span class="meta text-right">{{ bar.value }}{{ row.unit }}</span>
+            </div>
+          </div>
+          <p class="meta">{{ selected.chart.note }}</p>
+        </figure>
+
+        <ul v-if="selected.points.length" class="bullets">
+          <li v-for="point in selected.points" :key="point">{{ point }}</li>
+        </ul>
+
+        <p class="meta">{{ selected.stack.join(" · ") }}</p>
+        <p class="flex gap-4">
+          <a class="text-link" :href="selected.repo" target="_blank" rel="noopener noreferrer"
+            >Source on GitHub ↗</a
+          >
+          <a
+            v-if="selected.demo"
+            class="text-link"
+            :href="selected.demo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live demo ↗</a
+          >
+        </p>
+      </article>
+
+      <!-- Index -->
+      <template v-else>
+        <section>
+          <h2 class="section-title">Featured</h2>
+          <div class="space-y-3">
+            <button
+              v-for="project in featuredProjects"
+              :key="project.id"
+              class="panel tile w-full p-4"
+              @click="select(project.id)"
+            >
+              <span class="text-lg font-semibold">{{ project.name }}</span>
+              <span>{{ project.tagline }}</span>
+              <span class="meta">{{ project.stack.join(" · ") }}</span>
+              <span class="status">{{ project.status }}</span>
+            </button>
+          </div>
+        </section>
+        <section>
+          <h2 class="section-title">More</h2>
+          <ul class="panel divided">
+            <li v-for="project in otherProjects" :key="project.id">
+              <button class="list-item" @click="select(project.id)">
+                <span class="font-medium">{{ project.name }}</span>
+                <span class="meta">{{ project.tagline }}</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </template>
+    </div>
+    <div class="status-bar">{{ allProjects.length }} projects</div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from "vue";
+
+import { allProjects, featuredProjects, otherProjects, type Metric } from "@/data/portfolio";
+
+const selectedId = ref<string | null>(null);
+const scroller = ref<HTMLElement | null>(null);
+const selected = computed(() => allProjects.find((p) => p.id === selectedId.value) ?? null);
+
+const select = (id: string | null) => {
+  selectedId.value = id;
+  if (scroller.value) scroller.value.scrollTop = 0;
+};
+
+const bars = (row: Metric) => {
+  const chart = selected.value!.chart!;
+  const after = { name: chart.afterLabel, value: row.after, accent: "bar-accent" };
+  // A zero baseline (e.g. "fp16 saves nothing") carries no information as a bar
+  return row.before === 0
+    ? [after]
+    : [{ name: chart.beforeLabel, value: row.before, accent: "" }, after];
+};
+</script>
